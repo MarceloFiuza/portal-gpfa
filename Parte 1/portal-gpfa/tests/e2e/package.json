@@ -1,0 +1,13 @@
+{
+  "name": "gpfa-parte1-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Testes end-to-end da Entrega 1 (Portal GPFA em memória)",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  }
+}

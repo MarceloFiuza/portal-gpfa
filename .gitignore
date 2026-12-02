@@ -1,15 +1,44 @@
-# Visual Studio e configurações pessoais
+# Visual Studio, IDEs e configurações pessoais
 .vs/
 .vscode/
+.idea/
+_ReSharper*/
 *.suo
 *.user
+*.userosscache
+*.sln.docstates
+*.userprefs
+*.testsettings
+*.pubxml.user
+**/PublishProfiles/*.pubxml
 
-# Compilação e dependências
-[Bb]in/
-[Oo]bj/
+# Compilação e dependências restauráveis
+**/[Bb]in/
+**/[Oo]bj/
 packages/
+*.nupkg
+*.snupkg
+node_modules/
+playwright-report/
+test-results/
+blob-report/
+
+# Testes e cobertura
 TestResults/
+*.trx
+*.coverage
+*.coveragexml
+coverage/
+
+# Logs, dados locais e temporários
+App_Data/logs/
 *.log
+*.mdf
+*.ldf
+*.bak
+*.tmp
+*.swp
+*~
 
 # Segredos e configurações locais
 .env
@@ -18,16 +47,15 @@ TestResults/
 *.pfx
 *.p12
 *.publishsettings
-*.pubxml.user
-**/PublishProfiles/*.pubxml
 Web.local.config
 connectionStrings.local.config
 
-# Bancos e backups locais
-*.mdf
-*.ldf
-*.bak
-
-# Sistema
+# Sistema e caches
 .DS_Store
 Thumbs.db
+Desktop.ini
+__pycache__/
+*.pyc
+
+# Pacotes de entrega não devem ser versionados
+*.zip

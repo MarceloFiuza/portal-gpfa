@@ -1,0 +1,202 @@
+{
+  "capturedAt": "2026-12-01T20:40:02.945Z",
+  "results": [
+    {
+      "viewport": "1920x1080",
+      "page": "home",
+      "status": 200,
+      "overflow": 0,
+      "h1": "Ciência que conecta pessoas, projetos e descobertas."
+    },
+    {
+      "viewport": "1920x1080",
+      "page": "membros",
+      "status": 200,
+      "overflow": 0,
+      "h1": "Membros"
+    },
+    {
+      "viewport": "1920x1080",
+      "page": "perfil-1",
+      "status": 200,
+      "overflow": 0,
+      "h1": "Ana Beatriz Moura"
+    },
+    {
+      "viewport": "1920x1080",
+      "page": "projetos",
+      "status": 200,
+      "overflow": 0,
+      "h1": "Projetos"
+    },
+    {
+      "viewport": "1920x1080",
+      "page": "projeto-101",
+      "status": 200,
+      "overflow": 0,
+      "h1": "Colônias Artificiais e Observação Distribuída"
+    },
+    {
+      "viewport": "1366x768",
+      "page": "home",
+      "status": 200,
+      "overflow": 0,
+      "h1": "Ciência que conecta pessoas, projetos e descobertas."
+    },
+    {
+      "viewport": "1366x768",
+      "page": "membros",
+      "status": 200,
+      "overflow": 0,
+      "h1": "Membros"
+    },
+    {
+      "viewport": "1366x768",
+      "page": "perfil-1",
+      "status": 200,
+      "overflow": 0,
+      "h1": "Ana Beatriz Moura"
+    },
+    {
+      "viewport": "1366x768",
+      "page": "projetos",
+      "status": 200,
+      "overflow": 0,
+      "h1": "Projetos"
+    },
+    {
+      "viewport": "1366x768",
+      "page": "projeto-101",
+      "status": 200,
+      "overflow": 0,
+      "h1": "Colônias Artificiais e Observação Distribuída"
+    },
+    {
+      "viewport": "768x1024",
+      "page": "home",
+      "status": 200,
+      "overflow": 0,
+      "h1": "Ciência que conecta pessoas, projetos e descobertas."
+    },
+    {
+      "viewport": "768x1024",
+      "page": "membros",
+      "status": 200,
+      "overflow": 0,
+      "h1": "Membros"
+    },
+    {
+      "viewport": "768x1024",
+      "page": "perfil-1",
+      "status": 200,
+      "overflow": 0,
+      "h1": "Ana Beatriz Moura"
+    },
+    {
+      "viewport": "768x1024",
+      "page": "projetos",
+      "status": 200,
+      "overflow": 0,
+      "h1": "Projetos"
+    },
+    {
+      "viewport": "768x1024",
+      "page": "projeto-101",
+      "status": 200,
+      "overflow": 0,
+      "h1": "Colônias Artificiais e Observação Distribuída"
+    },
+    {
+      "viewport": "390x844",
+      "page": "home",
+      "status": 200,
+      "overflow": 0,
+      "h1": "Ciência que conecta pessoas, projetos e descobertas."
+    },
+    {
+      "viewport": "390x844",
+      "page": "membros",
+      "status": 200,
+      "overflow": 0,
+      "h1": "Membros"
+    },
+    {
+      "viewport": "390x844",
+      "page": "perfil-1",
+      "status": 200,
+      "overflow": 0,
+      "h1": "Ana Beatriz Moura"
+    },
+    {
+      "viewport": "390x844",
+      "page": "projetos",
+      "status": 200,
+      "overflow": 0,
+      "h1": "Projetos"
+    },
+    {
+      "viewport": "390x844",
+      "page": "projeto-101",
+      "status": 200,
+      "overflow": 0,
+      "h1": "Colônias Artificiais e Observação Distribuída"
+    },
+    {
+      "viewport": "1366x768",
+      "page": "perfil-4",
+      "status": 200,
+      "h1": "Diego Alves"
+    },
+    {
+      "viewport": "1366x768",
+      "page": "perfil-6",
+      "status": 200,
+      "h1": "Felipe Ramos"
+    },
+    {
+      "viewport": "1366x768",
+      "page": "perfil-7",
+      "status": 200,
+      "h1": "Helena Duarte"
+    },
+    {
+      "viewport": "1366x768",
+      "page": "projeto-103",
+      "status": 200,
+      "h1": "Trilhas Urbanas e Memória Coletiva"
+    },
+    {
+      "viewport": "1366x768",
+      "page": "perfil-inexistente",
+      "status": 404,
+      "h1": "Membro não encontrado"
+    },
+    {
+      "viewport": "1366x768",
+      "page": "projeto-id-invalido",
+      "status": 404,
+      "h1": "Identificador inválido"
+    },
+    {
+      "viewport": "1366x768",
+      "page": "membros-filtro",
+      "cards": 1
+    },
+    {
+      "viewport": "1366x768",
+      "page": "projetos-filtro-concluido",
+      "cards": 1
+    },
+    {
+      "viewport": "1366x768",
+      "page": "postback",
+      "ciclo": [
+        "ISPOSTBACK\ntrue",
+        "CLIQUES (VIEWSTATE)\n1",
+        "MEMBROS NA SESSION\n7",
+        "PROJETOS NA SESSION\n3"
+      ]
+    }
+  ],
+  "errors": []
+}

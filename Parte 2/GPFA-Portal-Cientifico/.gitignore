@@ -1,0 +1,51 @@
+# Visual Studio / .NET
+.vs/
+**/bin/
+**/obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.userprefs
+*.testsettings
+*.pubxml.user
+*.publishproj
+
+# ReSharper / Rider
+_ReSharper*/
+*.DotSettings.user
+.idea/
+
+# NuGet
+packages/
+*.nupkg
+*.snupkg
+.nuget/
+
+# Testes e cobertura
+TestResults/
+*.trx
+*.coverage
+coverage/
+*.coveragexml
+
+# Logs e dados de runtime
+App_Data/logs/
+*.log
+
+# Node / Playwright
+node_modules/
+playwright-report/
+test-results/
+blob-report/
+
+# Sistema
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Arquivos temporários
+*.tmp
+*.bak
+*.swp
+~$*
