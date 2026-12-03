@@ -10,29 +10,66 @@ Trabalho acadêmico da disciplina **Programação Web**, organizado em duas apli
 - VANUSA RODRIGUES DE OLIVEIRA
 - MARCELO FIUZA PEREIRA
 
-## As duas partes
+## Estrutura do repositório
 
-| Parte | Conteúdo | Documentação |
-|---|---|---|
-| **Parte 1** | Portal em memória com Master Page, controles de servidor, Data Binding, ViewState e Session. | [LEIA-ME da Parte 1](<Parte 1/LEIA-ME.md>) |
-| **Parte 2** | Sistema consolidado com banco SQL Server/LocalDB, CRUD, autenticação, relatórios e testes. | [LEIA-ME da Parte 2](<Parte 2/LEIA-ME.md>) |
+```text
+.
+├── README.md
+├── Parte 1/                         # entrega preservada
+│   ├── LEIA-ME.md
+│   ├── portal-gpfa/
+│   └── evidencias/
+├── Parte 2/                         # nova evolução
+│   ├── LEIA-ME.md
+│   ├── PortalGpfa.sln
+│   ├── PortalGpfa.Web/
+│   ├── database/
+│   ├── scripts/                    # preparação segura dos bancos
+│   ├── tests/
+│   └── docs/
+```
 
-As partes devem ser abertas e executadas **separadamente**. Elas têm soluções, pré-requisitos e procedimentos próprios.
+## Parte 1
 
-## Soluções
+- Solução: `Parte 1/portal-gpfa/PortalGpfa.sln`
+- Documentação: `Parte 1/LEIA-ME.md`
+- Situação: entrega preservada integralmente. A informação do grupo é que ela foi testada no Windows; a documentação histórica original foi mantida sem alteração.
+- O conteúdo corresponde ao pacote entregue em 02/12/2026. Nenhum arquivo da Parte 1 foi modificado nesta organização.
 
-- Parte 1: `Parte 1/portal-gpfa/PortalGpfa.sln`
-- Parte 2: `Parte 2/GPFA-Portal-Cientifico/GPFA.sln`
+## Parte 2
 
-Consulte o LEIA-ME de cada parte para pré-requisitos, banco de dados, comandos de execução e testes.
+- Solução: `Parte 2/PortalGpfa.sln`
+- Documentação: `Parte 2/LEIA-ME.md` e `Parte 2/docs/`
+- Situação: **B4, B5, B6 e B7 implementados em código**. A leitura pública, a manutenção de membros, publicações, projetos, coordenação, estudantes e financiamentos e os relatórios de financiamento por projeto, verba por pesquisador e destaques usam ADO.NET e SQL Server/LocalDB.
+- A verba por pesquisador segue a decisão do grupo: soma dos financiamentos dos projetos em que o pesquisador é o coordenador atualmente cadastrado, incluindo concluídos; participação não atribui verba e não há rateio nem histórico. A definição é uma interpretação do grupo para o enunciado, não uma definição atribuída ao professor.
+- O schema, as views, o seed fictício e a conferência de integridade estão implementados em `Parte 2/database/`. O B8 tem roteiro único em `Parte 2/docs/03-validacao-windows-b8.md` e script de preparação em `Parte 2/scripts/Preparar-Bancos.ps1`. Nenhum banco foi criado ou executado; a validação das consultas, do Web Forms e do IIS Express permanece pendente.
+- Pacote candidato: `../PortalGPFA-Parte2-CANDIDATO-2026-12-03.zip`, com hash ao lado. É identificado como **candidato — validação Windows pendente**, não como versão final validada.
+- A implementação anterior da Parte 2 foi descartada como base. Sua cópia local foi preservada fora do conteúdo versionado; ela não integra a solução ativa nem o pacote de entrega.
 
-## Situação real das validações
+## Escopo previsto da Parte 2
 
-- **Parte 1:** o harness isolado foi executado com 122 verificações aprovadas em uma cópia com runtime .NET 10; a compilação C# dos code-behind/designers foi verificada em cópia isolada com referências do .NET Framework (0 erros, 0 avisos); a suíte E2E tem 15 casos descobertos, mas **não foi executada**. O build Web Forms, o IIS Express e a validação de navegador continuam pendentes de ambiente Windows.
-- **Parte 2:** foi organizada a partir do material consolidado recebido. O relatório da própria Parte 2 documenta 84 testes de integração e 14 testes E2E, mas **esses testes não foram reexecutados nesta organização**. Ela depende de Windows, Visual Studio, SQL Server LocalDB e `sqlcmd`.
+- Banco relacional em SQL Server/LocalDB, com PKs, FKs, relações N:N e restrições.
+- CRUD de membros, publicações, projetos, vínculos acadêmicos e financiamentos.
+- Relatórios de verba por projeto, verba por pesquisador e cinco artigos de destaque por membro.
+- Manutenção da identidade visual, das páginas e do comportamento Web Forms da Parte 1.
+- Fora do escopo: autenticação, perfis de acesso, upload, exportação, API e integrações externas.
 
-Nenhum script de criação, recriação ou exclusão de banco foi executado durante esta organização. A presença dos arquivos não comprova funcionamento em tempo de execução.
+A regra de atribuição de verba por pesquisador está definida pelo grupo para esta implementação: coordenação atual do projeto. A decisão completa e suas consequências estão em `Parte 2/docs/02-decisoes-de-integridade-e-transacoes.md` e em `Parte 2/docs/00-origem-estrutura-e-escopo.md`.
 
-## Observação
+## Documentação da Parte 2
 
-Este repositório não inclui os ZIPs de entrega, backups, diretórios de build, dependências restauradas ou configurações pessoais de IDE. Os arquivos de código, banco, testes, documentação e evidências pertinentes foram preservados nas respectivas partes.
+- `Parte 2/LEIA-ME.md` — origem, escopo, estrutura, execução e estado atual da Parte 2.
+- `Parte 2/docs/00-origem-estrutura-e-escopo.md` — base, organização e etapas.
+- `Parte 2/docs/01-modelo-relacional-revisado.md` — modelo proposto e restrições.
+- `Parte 2/docs/02-decisoes-de-integridade-e-transacoes.md` — fluxos de cadastro, vínculos, coordenação, destaques e transações.
+- `Parte 2/docs/03-validacao-windows-b8.md` — guia único para executar bancos, build, testes, IIS Express e verificação manual no Windows.
+
+## Situação das validações
+
+- **Parte 1:** entregue e testada no Windows, conforme informação do grupo. Os documentos e as evidências originais foram preservados.
+- **Parte 2:** estrutura, documentação, schema, views, seed, conferência, leitura pública ADO.NET, manutenção de membros/publicações/projetos/financiamentos e relatórios de financiamento por projeto, verba por pesquisador e destaques implementados. O B8 tem roteiro e script de preparação, mas o banco não foi criado, nenhum script SQL foi executado e a compilação Web Forms, a execução no IIS Express e os testes ainda dependem de ambiente Windows compatível. A compilação C# dos arquivos C# do projeto e dos testes de integração foi verificada com referências do .NET Framework 4.8.1; isso não comprova o alvo exato 4.8 nem a execução real.
+- A validação da Parte 1 não valida a Parte 2. Nenhum resultado de teste foi inventado ou reutilizado.
+
+## Dados fictícios
+
+Nomes, perfis, artigos, projetos, financiamentos e links `example.org` são de demonstração. Os avatares SVG são representações ilustrativas, não fotografias reais.

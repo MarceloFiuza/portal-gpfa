@@ -1,0 +1,252 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{1D5F4010-EAB8-4677-B76A-E8FD3023D673}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>PortalGpfa.Web</RootNamespace>
+    <AssemblyName>PortalGpfa.Web</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <TargetFrameworkProfile>
+    </TargetFrameworkProfile>
+    <LangVersion>7.3</LangVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Default.aspx.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Default.aspx.designer.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Membros.aspx.cs">
+      <DependentUpon>Membros.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Membros.aspx.designer.cs">
+      <DependentUpon>Membros.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PerfilMembro.aspx.cs">
+      <DependentUpon>PerfilMembro.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PerfilMembro.aspx.designer.cs">
+      <DependentUpon>PerfilMembro.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Projetos.aspx.cs">
+      <DependentUpon>Projetos.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Projetos.aspx.designer.cs">
+      <DependentUpon>Projetos.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ProjetoDetalhe.aspx.cs">
+      <DependentUpon>ProjetoDetalhe.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ProjetoDetalhe.aspx.designer.cs">
+      <DependentUpon>ProjetoDetalhe.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Manutencao\Default.aspx.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Manutencao\Default.aspx.designer.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Manutencao\Membros.aspx.cs">
+      <DependentUpon>Membros.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Manutencao\Membros.aspx.designer.cs">
+      <DependentUpon>Membros.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Manutencao\MembroForm.aspx.cs">
+      <DependentUpon>MembroForm.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Manutencao\MembroForm.aspx.designer.cs">
+      <DependentUpon>MembroForm.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Manutencao\Publicacoes.aspx.cs">
+      <DependentUpon>Publicacoes.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Manutencao\Publicacoes.aspx.designer.cs">
+      <DependentUpon>Publicacoes.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Manutencao\PublicacaoForm.aspx.cs">
+      <DependentUpon>PublicacaoForm.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Manutencao\PublicacaoForm.aspx.designer.cs">
+      <DependentUpon>PublicacaoForm.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Manutencao\Destaques.aspx.cs">
+      <DependentUpon>Destaques.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Manutencao\Destaques.aspx.designer.cs">
+      <DependentUpon>Destaques.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Manutencao\Projetos.aspx.cs">
+      <DependentUpon>Projetos.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Manutencao\Projetos.aspx.designer.cs">
+      <DependentUpon>Projetos.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Manutencao\ProjetoForm.aspx.cs">
+      <DependentUpon>ProjetoForm.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Manutencao\ProjetoForm.aspx.designer.cs">
+      <DependentUpon>ProjetoForm.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Manutencao\Relatorios.aspx.cs">
+      <DependentUpon>Relatorios.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Manutencao\Relatorios.aspx.designer.cs">
+      <DependentUpon>Relatorios.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Rotulos.cs" />
+    <Compile Include="Site.Master.cs">
+      <DependentUpon>Site.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Site.Master.designer.cs">
+      <DependentUpon>Site.Master</DependentUpon>
+    </Compile>
+    <Compile Include="Urls.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Aplicacao\ConsultaIndisponivelException.cs" />
+    <Compile Include="Aplicacao\ConsultasPortal.cs" />
+    <Compile Include="Aplicacao\EntradasManutencao.cs" />
+    <Compile Include="Aplicacao\ExecucaoTransacao.cs" />
+    <Compile Include="Aplicacao\ManutencaoConsultas.cs" />
+    <Compile Include="Aplicacao\MembroServico.cs" />
+    <Compile Include="Aplicacao\MensagensPortal.cs" />
+    <Compile Include="Aplicacao\ProjetoServico.cs" />
+    <Compile Include="Aplicacao\PublicacaoServico.cs" />
+    <Compile Include="Aplicacao\RegraNegocioException.cs" />
+    <Compile Include="Aplicacao\RelatorioConsultas.cs" />
+    <Compile Include="Aplicacao\ResultadoDestaquesRelatorio.cs" />
+    <Compile Include="Dados\ConexaoPortal.cs" />
+    <Compile Include="Dados\ConflitoDadosException.cs" />
+    <Compile Include="Dados\ContextoBanco.cs" />
+    <Compile Include="Dados\DadosIndisponiveisException.cs" />
+    <Compile Include="Dados\ErroSql.cs" />
+    <Compile Include="Dados\LeitorSql.cs" />
+    <Compile Include="Dados\MembroRepositorio.cs" />
+    <Compile Include="Dados\ParametrosSql.cs" />
+    <Compile Include="Dados\ProjetoRepositorio.cs" />
+    <Compile Include="Dados\PublicacaoRepositorio.cs" />
+    <Compile Include="Dados\VinculoRepositorio.cs" />
+    <Compile Include="Dominio\Artigo.cs" />
+    <Compile Include="Dominio\Coorientador.cs" />
+    <Compile Include="Dominio\EstadoPortal.cs" />
+    <Compile Include="Dominio\Estudante.cs" />
+    <Compile Include="Dominio\Guarda.cs" />
+    <Compile Include="Dominio\Membro.cs" />
+    <Compile Include="Dominio\ModelosManutencao.cs" />
+    <Compile Include="Dominio\ModelosRelatorio.cs" />
+    <Compile Include="Dominio\ParticipacaoPesquisador.cs" />
+    <Compile Include="Dominio\Pesquisador.cs" />
+    <Compile Include="Dominio\Projeto.cs" />
+    <Compile Include="Dominio\Tecnico.cs" />
+    <Compile Include="Dominio\VinculoEstudanteProjeto.cs" />
+    <Compile Include="Dominio\VinculoOrientacao.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Conteudo\Imagens\ana-moura.svg" />
+    <Content Include="Conteudo\Imagens\bruno-lima.svg" />
+    <Content Include="Conteudo\Imagens\carla-nogueira.svg" />
+    <Content Include="Conteudo\Imagens\diego-alves.svg" />
+    <Content Include="Conteudo\Imagens\elisa-prado.svg" />
+    <Content Include="Conteudo\Imagens\felipe-ramos.svg" />
+    <Content Include="Conteudo\Imagens\helena-duarte.svg" />
+    <Content Include="Conteudo\Imagens\favicon.svg" />
+    <Content Include="Conteudo\Site.css" />
+    <Content Include="Default.aspx" />
+    <Content Include="Membros.aspx" />
+    <Content Include="PerfilMembro.aspx" />
+    <Content Include="Projetos.aspx" />
+    <Content Include="ProjetoDetalhe.aspx" />
+    <Content Include="Manutencao\Default.aspx" />
+    <Content Include="Manutencao\Membros.aspx" />
+    <Content Include="Manutencao\MembroForm.aspx" />
+    <Content Include="Manutencao\Publicacoes.aspx" />
+    <Content Include="Manutencao\PublicacaoForm.aspx" />
+    <Content Include="Manutencao\Destaques.aspx" />
+    <Content Include="Manutencao\Projetos.aspx" />
+    <Content Include="Manutencao\ProjetoForm.aspx" />
+    <Content Include="Manutencao\Relatorios.aspx" />
+    <Content Include="Site.Master" />
+    <Content Include="Web.config" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>False</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>0</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:62345/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+</Project>
