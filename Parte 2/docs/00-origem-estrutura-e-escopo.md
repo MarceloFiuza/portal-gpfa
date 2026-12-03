@@ -73,7 +73,7 @@ Fora do escopo:
 | B5 | Manutenção de membros, publicações e destaques | Concluído em código; validação Web Forms/SQL pendente |
 | B6 | Projetos, coordenação, participação, estudantes e financiamentos | Concluído em código; validação Web Forms/SQL/testes C# pendente |
 | B7 | Relatórios de financiamento por projeto e pesquisador e destaques | Concluído em código; validação Web Forms/SQL/testes C# pendente |
-| B8 | Testes no Windows, regressão e pacote | Roteiro, script e pacote candidato preparados; validação real no Windows pendente |
+| B8 | Testes no Windows, regressão e pacote | Roteiro e script preparados; validação real no Windows pendente |
 
 ## 5. Matriz de requisitos e estado
 

@@ -77,7 +77,7 @@ Parte 2/
 | B5 | Manutenção de membros, publicações e destaques | **Concluído em código**; validação Web Forms/SQL pendente |
 | B6 | Projetos, coordenação, participação, estudantes e financiamentos | **Concluído em código**; validação Web Forms/SQL/execução dos testes C# pendente |
 | B7 | Relatórios de financiamento por projeto e pesquisador e destaques | **Concluído em código**; validação Web Forms/SQL/testes C# pendente |
-| B8 | Testes no Windows, regressão e pacote | Roteiro, script e pacote candidato preparados; execução no Windows pendente |
+| B8 | Testes no Windows, regressão e pacote | Roteiro e script preparados; execução no Windows pendente |
 
 ### B4 — leitura pública pelo banco
 
@@ -189,13 +189,6 @@ O script recebe explicitamente servidor e nomes de banco, recusa bancos existent
 - Executar o roteiro `docs/03-validacao-windows-b8.md` no Windows e preencher os resultados reais.
 - Não declarar a aplicação validada em execução antes de os bancos, o build, os testes e a verificação manual serem executados.
 - A versão candidata pode ser preparada sem essa execução, mas deve permanecer identificada como “candidata — validação Windows pendente”.
-
-## Versão candidata
-
-- Pacote: `PortalGPFA-Parte2-CANDIDATO-2026-12-03.zip`.
-- Situação: **candidata — validação Windows pendente**.
-- O SHA-256 é registrado em `PortalGPFA-Parte2-CANDIDATO-2026-12-03.zip.sha256`, ao lado do pacote.
-- O ZIP contém somente a Parte 2; não é uma versão final validada e não substitui os resultados reais de banco, build, testes e IIS Express.
 
 ## Escopo previsto
 

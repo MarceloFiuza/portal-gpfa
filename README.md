@@ -43,7 +43,6 @@ Trabalho acadêmico da disciplina **Programação Web**, organizado em duas apli
 - Situação: **B4, B5, B6 e B7 implementados em código**. A leitura pública, a manutenção de membros, publicações, projetos, coordenação, estudantes e financiamentos e os relatórios de financiamento por projeto, verba por pesquisador e destaques usam ADO.NET e SQL Server/LocalDB.
 - A verba por pesquisador segue a decisão do grupo: soma dos financiamentos dos projetos em que o pesquisador é o coordenador atualmente cadastrado, incluindo concluídos; participação não atribui verba e não há rateio nem histórico. A definição é uma interpretação do grupo para o enunciado, não uma definição atribuída ao professor.
 - O schema, as views, o seed fictício e a conferência de integridade estão implementados em `Parte 2/database/`. O B8 tem roteiro único em `Parte 2/docs/03-validacao-windows-b8.md` e script de preparação em `Parte 2/scripts/Preparar-Bancos.ps1`. Nenhum banco foi criado ou executado; a validação das consultas, do Web Forms e do IIS Express permanece pendente.
-- Pacote candidato: `../PortalGPFA-Parte2-CANDIDATO-2026-12-03.zip`, com hash ao lado. É identificado como **candidato — validação Windows pendente**, não como versão final validada.
 - A implementação anterior da Parte 2 foi descartada como base. Sua cópia local foi preservada fora do conteúdo versionado; ela não integra a solução ativa nem o pacote de entrega.
 
 ## Escopo previsto da Parte 2
