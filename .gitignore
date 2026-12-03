@@ -59,3 +59,8 @@ __pycache__/
 
 # Pacotes de entrega não devem ser versionados
 *.zip
+PortalGPFA-Parte2-CANDIDATO-*
+
+# Cópia local da Parte 2 descartada e logs de preparação
+_arquivo/
+Parte 2/logs/
