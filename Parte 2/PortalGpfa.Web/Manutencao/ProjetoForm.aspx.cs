@@ -27,7 +27,7 @@ namespace PortalGpfa.Web.Manutencao
         {
             if (!IsPostBack)
             {
-                if (!string.IsNullOrWhiteSpace(Request.QueryString["id"]) && ProjetoId == 0)
+                if (IdentificadorInvalido())
                 {
                     pnlFormulario.Visible = false;
                     MostrarMensagem("Identificador de projeto inválido.", false);
@@ -82,6 +82,12 @@ namespace PortalGpfa.Web.Manutencao
 
         protected void btnSalvar_Click(object sender, EventArgs e)
         {
+            if (IdentificadorInvalido())
+            {
+                MostrarMensagem("Identificador de projeto inválido.", false);
+                return;
+            }
+
             try
             {
                 ProjetoEntrada entrada = MontarEntrada();
@@ -115,6 +121,12 @@ namespace PortalGpfa.Web.Manutencao
 
         protected void btnSalvarFinanciamento_Click(object sender, EventArgs e)
         {
+            if (IdentificadorInvalido())
+            {
+                MostrarMensagem("Identificador de projeto inválido.", false);
+                return;
+            }
+
             try
             {
                 FinanciamentoEntrada entrada = new FinanciamentoEntrada
@@ -392,6 +404,11 @@ namespace PortalGpfa.Web.Manutencao
         private int FinanciamentoEmEdicao()
         {
             return LerInteiroDoViewState("FinanciamentoEmEdicao");
+        }
+
+        private bool IdentificadorInvalido()
+        {
+            return !string.IsNullOrWhiteSpace(Request.QueryString["id"]) && ProjetoId == 0;
         }
 
         private void LimparFormularioFinanciamento()

@@ -294,7 +294,8 @@ namespace PortalGpfa.Web.Aplicacao
                     if (referencias.Autorias > 0 || referencias.Destaques > 0)
                     {
                         throw new RegraNegocioException(
-                            "Este estudante possui autoria ou destaques. Remova ou reatribua essas relações antes da exclusão.");
+                            "Este estudante possui autoria ou destaques. " +
+                            "Limpe os destaques na tela de Destaques e remova ou reatribua a autoria nas publicações antes da exclusão.");
                     }
 
                     _membroRepositorio.DefinirEmExclusao(contexto, membroId, true);

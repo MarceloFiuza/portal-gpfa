@@ -207,7 +207,7 @@
                 <h3><asp:Literal ID="litMembroInconsistenteNome" runat="server" Mode="Encode" /></h3>
                 <p><asp:Literal ID="litMembroInconsistenteTipo" runat="server" Mode="Encode" /></p>
                 <p><asp:Literal ID="litMensagemInconsistente" runat="server" Mode="Encode" /></p>
-                <p><asp:HyperLink ID="lnkCorrigirPerfil" runat="server" CssClass="link-acao" NavigateUrl="~/Manutencao/Membros.aspx">Corrigir cadastro na manutenção</asp:HyperLink></p>
+                <p><asp:HyperLink ID="lnkCorrigirPerfil" runat="server" CssClass="link-acao" NavigateUrl="~/Manutencao/Membros.aspx">Corrigir os destaques na manutenção</asp:HyperLink></p>
             </asp:Panel>
         </section>
     </asp:Panel>

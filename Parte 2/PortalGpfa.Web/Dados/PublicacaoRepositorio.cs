@@ -148,12 +148,10 @@ ORDER BY p.Ano DESC, p.Titulo;";
             }
 
             const string sql = @"
-SELECT p.PublicacaoId, p.Titulo, p.Veiculo, p.Ano, p.LinkAcesso
-FROM dbo.Membro AS m
-INNER JOIN dbo.DestaquePublicacao AS d ON d.MembroId = m.MembroId
-INNER JOIN dbo.Publicacao AS p ON p.PublicacaoId = d.PublicacaoId
-WHERE m.MembroId = @MembroId AND m.Publicado = 1
-ORDER BY p.Ano DESC, p.Titulo;";
+SELECT PublicacaoId, Titulo, Veiculo, Ano, LinkAcesso
+FROM dbo.vw_MembroDestaques
+WHERE MembroId = @MembroId AND MembroPublicado = 1
+ORDER BY Ano DESC, Titulo;";
 
             return ConexaoPortal.Executar(conexao =>
             {
