@@ -8,8 +8,9 @@
         -i "04-verificar-integridade.sql"
 
     Este script não insere, altera ou exclui dados.
-    As consultas de problema devem retornar zero linhas.
-    As consultas de totais são informativas.
+    As consultas 1 a 10 e 14 são de integridade e devem retornar zero linhas.
+    As consultas 11 a 13 são informativas; a 13 lista possíveis repetições de
+    financiamento, que são permitidas pela regra atual.
     Não há cálculo de verba por pesquisador.
 */
 
@@ -201,4 +202,4 @@ WHERE (v.TotalFinanciado IS NULL AND d.TotalDireto IS NOT NULL)
    OR (v.TotalFinanciado IS NOT NULL AND d.TotalDireto IS NULL)
    OR (v.TotalFinanciado <> d.TotalDireto);
 
-PRINT N'Conferência concluída. As consultas 1 a 10 e 13 a 14 devem retornar zero linhas; as consultas 11 e 12 são informativas.';
+PRINT N'Conferência concluída. As consultas 1 a 10 e 14 devem retornar zero linhas; as consultas 11 a 13 são informativas.';

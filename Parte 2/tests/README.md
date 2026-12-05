@@ -43,7 +43,7 @@ Casos preparados em `RelatorioConsultasTests.cs`:
 - transferência de coordenação movendo o total do projeto;
 - soma dos totais por coordenador igual ao total SQL com o mesmo filtro de situação.
 
-**Situação C#:** os arquivos foram compilados isoladamente contra .NET Framework 4.8.1 e as referências do MSTest; **os testes não foram executados**, pois não há SQL Server/Windows compatível neste ambiente. A compilação 4.8.1 é verificação parcial, não prova do alvo exato 4.8 nem da integração real.
+**Situação C#:** os arquivos foram compilados isoladamente contra .NET Framework 4.8.1 e as referências do MSTest na revisão final de 05/12/2026; **os testes não foram executados**, pois não há SQL Server/Windows compatível neste ambiente. A compilação 4.8.1 é verificação parcial, não prova do alvo exato 4.8 nem da integração real. A Parte 2 não possui suíte E2E versionada; a verificação de navegador é manual no roteiro B8.
 
 ## 3. Integração Web Forms
 

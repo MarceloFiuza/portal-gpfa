@@ -13,7 +13,8 @@
       - Não usa DROP, recriação ou limpeza.
       - As views não filtram Publicado: expõem as flags para a leitura pública.
       - A manutenção usa as mesmas views sem os filtros públicos.
-      - Não há view de verba por pesquisador; a regra continua pendente.
+      - Não há view de verba por pesquisador; o relatório agrega vw_ProjetoTotal
+        pela coordenação atual, conforme decisão registrada pelo grupo.
 */
 
 :on error exit
@@ -250,4 +251,4 @@ GO
 PRINT N'Views criadas com sucesso em: $(DbName)';
 PRINT N'Views: vw_ProjetoTotal, vw_ProjetoPesquisadores, vw_EstudanteProjeto, vw_MembroDestaques, vw_Orientandos.';
 PRINT N'As views não filtram Publicado; a leitura pública deve aplicar as flags explicitamente.';
-PRINT N'Não há view de verba por pesquisador.';
+PRINT N'Não há view de verba por pesquisador; o relatório usa vw_ProjetoTotal pela coordenação atual.';
