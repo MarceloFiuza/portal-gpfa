@@ -23,6 +23,13 @@ namespace PortalGpfa.Web.Manutencao
         {
             if (!IsPostBack)
             {
+                if (IdentificadorInvalido())
+                {
+                    pnlFormulario.Visible = false;
+                    MostrarErro("Identificador de membro inválido.");
+                    return;
+                }
+
                 if (!CarregarListas())
                 {
                     return;
@@ -58,6 +65,12 @@ namespace PortalGpfa.Web.Manutencao
 
         protected void btnSalvar_Click(object sender, EventArgs e)
         {
+            if (IdentificadorInvalido())
+            {
+                MostrarErro("Identificador de membro inválido.");
+                return;
+            }
+
             try
             {
                 MembroEntrada entrada = MontarEntrada();
@@ -248,6 +261,11 @@ namespace PortalGpfa.Web.Manutencao
             return MembroId > 0
                 ? (ViewState["TipoMembro"] as string ?? ddlTipo.SelectedValue)
                 : ddlTipo.SelectedValue;
+        }
+
+        private bool IdentificadorInvalido()
+        {
+            return !string.IsNullOrWhiteSpace(Request.QueryString["id"]) && MembroId == 0;
         }
 
         private MembroEntrada MontarEntrada()

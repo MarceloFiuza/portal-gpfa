@@ -31,6 +31,12 @@ namespace PortalGpfa.Web.Dados
                 throw new InvalidOperationException("A transação já foi iniciada.");
             }
 
+            using (SqlCommand comando = _conexao.CreateCommand())
+            {
+                comando.CommandText = "SET XACT_ABORT ON;";
+                comando.ExecuteNonQuery();
+            }
+
             _transacao = _conexao.BeginTransaction(IsolationLevel.ReadCommitted);
         }
 
@@ -71,6 +77,15 @@ namespace PortalGpfa.Web.Dados
             try
             {
                 _transacao.Rollback();
+            }
+            catch (InvalidOperationException)
+            {
+                // A transação pode já ter sido encerrada pelo SQL Server após
+                // um erro com XACT_ABORT ON; o Dispose da conexão conclui a limpeza.
+            }
+            catch (SqlException)
+            {
+                // A falha de rollback não deve mascarar a exceção original da operação.
             }
             finally
             {

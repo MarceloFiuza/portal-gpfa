@@ -1,6 +1,6 @@
 # Modelo relacional revisado
 
-Documento de planejamento e referência do schema B2A. O schema está implementado em `../database/01-schema.sql`, as views em `02-views.sql` e o seed/conferência em `03-seed.sql` e `04-verificar-integridade.sql`. Nenhum banco foi criado ou executado. O B4 implementou a leitura pública por ADO.NET; o B5 implementou a manutenção de membros, publicações, autoria e destaques; o B6 implementou projetos, coordenação, participação, estudantes e financiamentos; o B7 implementou os relatórios de financiamento por projeto, verba por pesquisador e destaques. A verba por pesquisador segue a decisão do grupo registrada em `02-decisoes-de-integridade-e-transacoes.md`: coordenação atual do projeto.
+Documento de planejamento e referência do schema B2A. O schema está implementado em `../database/01-schema.sql`, as views em `02-views.sql` e o seed/conferência em `03-seed.sql` e `04-verificar-integridade.sql`. Nenhum script SQL foi executado neste ambiente. O B4 implementou a leitura pública por ADO.NET; o B5 implementou a manutenção de membros, publicações, autoria e destaques; o B6 implementou projetos, coordenação, participação, estudantes e financiamentos; o B7 implementou os relatórios de financiamento por projeto, verba por pesquisador e destaques. A verba por pesquisador segue a decisão do grupo registrada em `02-decisoes-de-integridade-e-transacoes.md`: coordenação atual do projeto.
 
 ## 1. Princípios
 
@@ -41,7 +41,7 @@ Documento de planejamento e referência do schema B2A. O schema está implementa
 - `Publicado = 1`: **perfil público válido**. Exige exatamente 5 destaques, todos de publicações do próprio membro, e os requisitos acadêmicos do tipo.
 - O membro pode ser criado antes das publicações. A ordem é: `Membro` → `Publicacao`/`PublicacaoAutor` → `DestaquePublicacao` → publicar.
 - O estado `Publicado` é interno e controla apenas a visibilidade/completude do perfil. Ele não substitui as regras acadêmicas: um estudante em preparação também precisa de projeto e orientação válidos.
-- As consultas públicas filtram membros publicados no diretório, nos perfis, nos orientandos, nos projetos e nos relatórios; o cadastro interno mostra todos. Isso evita links para perfis em preparação sem tornar inválida a relação acadêmica.
+- O diretório, os perfis, os orientandos e os projetos públicos filtram membros publicados; o relatório de destaques também exige `Publicado = 1`. Os relatórios financeiros são internos e incluem pesquisadores em preparação, identificando esse estado. O cadastro interno mostra todos. Isso evita links para perfis em preparação sem tornar inválida a relação acadêmica.
 - Pesquisadores usados como coordenador, participante, orientador ou coorientador interno devem estar publicados; o serviço valida na inclusão e bloqueia a despublicação definitiva enquanto houver vínculos, para não deixar links públicos quebrados. A edição de destaques usa despublicação temporária na mesma transação e republica antes do commit.
 - Não há fluxo de aprovação, fila ou múltiplos estados. Há apenas “em preparação” e “publicado”.
 - Os cinco destaques são um conjunto sem ordem; a exibição pode ser ordenada por ano e título.
@@ -52,7 +52,7 @@ Documento de planejamento e referência do schema B2A. O schema está implementa
 - `Membro` → `Pesquisador`/`Estudante` e `Estudante` → `EstudanteProjeto`, `Orientacao` e `Coorientacao` usam exclusão em cascata **somente** para permitir a exclusão completa e explícita do estudante e do subtipo.
 - A exclusão completa do estudante remove o membro e o subtipo na mesma transação. O serviço marca `Estudante.EmExclusao = 1` para o estudante exato; o trigger de “último projeto” permite a remoção do último vínculo somente para essa linha marcada. A marcação não é visibilidade nem um bypass genérico: ela existe apenas na transação de exclusão completa e o estudante é removido antes do commit. Rollback desfaz a marcação.
 - O schema garante que a remoção isolada do último projeto é bloqueada e que a exceção é restrita ao estudante marcado. A garantia de que a operação só é confirmada com o estudante removido é transacional e pertence ao serviço; o schema não consegue prever se o estudante será excluído depois da remoção do vínculo.
-- Publicações, autoria e destaques são tratados antes: destaques do membro são removidos; autoria é removida quando a publicação tem outro autor. Se o estudante for o único autor de uma publicação, a exclusão é bloqueada até que a publicação seja reassinada ou excluída.
+- A exclusão do estudante é bloqueada enquanto houver autoria ou destaques. O usuário deve limpar os destaques na tela de destaques e remover/reatribuir a autoria na publicação; a remoção de uma autoria que ainda é destaque é bloqueada. Sem essas relações, o serviço marca `EmExclusao`, remove os vínculos próprios de projeto/orientação/coorientação e exclui o membro na mesma transação.
 - Não há cascata de `Projeto` para participantes, estudantes ou financiamentos, nem de `Publicacao` para autores ou destaques.
 
 ## 6. Views e consultas de relatório

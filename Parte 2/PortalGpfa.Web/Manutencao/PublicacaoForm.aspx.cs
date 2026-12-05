@@ -24,6 +24,13 @@ namespace PortalGpfa.Web.Manutencao
         {
             if (!IsPostBack)
             {
+                if (IdentificadorInvalido())
+                {
+                    pnlFormulario.Visible = false;
+                    MostrarErro("Identificador de publicação inválido.");
+                    return;
+                }
+
                 if (!CarregarAutores())
                 {
                     return;
@@ -44,6 +51,12 @@ namespace PortalGpfa.Web.Manutencao
 
         protected void btnSalvar_Click(object sender, EventArgs e)
         {
+            if (IdentificadorInvalido())
+            {
+                MostrarErro("Identificador de publicação inválido.");
+                return;
+            }
+
             try
             {
                 PublicacaoEntrada entrada = MontarEntrada();
@@ -143,6 +156,11 @@ namespace PortalGpfa.Web.Manutencao
                 LinkAcesso = txtLink.Text,
                 AutorIds = LerSelecionados(chkAutores)
             };
+        }
+
+        private bool IdentificadorInvalido()
+        {
+            return !string.IsNullOrWhiteSpace(Request.QueryString["id"]) && PublicacaoId == 0;
         }
 
         private static IList<int> LerSelecionados(CheckBoxList lista)

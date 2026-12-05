@@ -1,6 +1,6 @@
 # Banco da Parte 2 — criação e schema
 
-Esta pasta contém a criação segura do banco, o schema, as views, o seed fictício e a conferência de integridade. Ainda **não** há procedures de CRUD. A aplicação possui repositórios de leitura ADO.NET (B4) e repositórios/serviços de escrita para membros, publicações, autoria e destaques (B5), com conexão configurada em `../PortalGpfa.Web/Web.config`; as consultas públicas aplicam `Publicado` explicitamente.
+Esta pasta contém a criação segura do banco, o schema, as views, o seed fictício e a conferência de integridade. Ainda **não** há procedures de CRUD: o CRUD é feito por comandos parametrizados nos repositórios. A aplicação possui repositórios de leitura ADO.NET (B4) e repositórios/serviços de escrita para membros, publicações, autoria, destaques, projetos, coordenação, participação, estudantes e financiamentos (B5/B6); os relatórios (B7) reutilizam as views e consultas de leitura. A conexão fica em `../PortalGpfa.Web/Web.config`; as consultas públicas aplicam `Publicado` explicitamente.
 
 ## Requisitos
 
@@ -51,7 +51,7 @@ banco já criado.
 4. Use `-b` para interromper no primeiro erro. Os scripts também usam `:on error exit`; `01`, `02` e `03` usam `XACT_ABORT ON`.
 5. Se `01`, `02` ou `03` falhar, a transação desfaz a carga. Use um **novo nome de banco** para tentar novamente; não reutilize o banco parcial.
 6. Os scripts de teste abrem uma transação independente e fazem `ROLLBACK` em cada caso; eles não deixam dados de teste gravados e não dependem da continuidade de contadores `IDENTITY`.
-7. O schema é criado com `XACT_ABORT ON`. A aplicação deve manter `XACT_ABORT ON` nas transações de escrita; os scripts de teste usam `XACT_ABORT OFF` apenas para capturar falhas esperadas e verificar `XACT_STATE()`.
+7. O schema é criado com `XACT_ABORT ON`. A aplicação executa `SET XACT_ABORT ON` antes de abrir cada transação de escrita; os scripts de teste usam `XACT_ABORT OFF` apenas para capturar falhas esperadas e verificar `XACT_STATE()`.
 8. Não há usuários, senhas, connection strings ou credenciais nos scripts.
 
 ## Garantias do banco
@@ -79,7 +79,7 @@ A leitura pública do B4 já verifica `Publicado` nas consultas. As garantias ab
 - exatamente uma orientação atual para estudante ativo (o banco garante no máximo uma; o serviço garante a existência);
 - presença do subtipo `Pesquisador`/`Estudante` para todo membro `P`/`E` e imutabilidade do tipo após a criação;
 - referências públicas a pesquisadores publicados;
-- exclusão completa do estudante: o marcador `Estudante.EmExclusao` só é usado nessa operação; o serviço deve excluir o estudante antes do commit e nunca confirmar a operação deixando-o existente sem projeto;
+- exclusão completa do estudante: só é permitida quando não há autoria nem destaques; o marcador `Estudante.EmExclusao` só é usado nessa operação, o serviço remove os vínculos próprios de projeto/orientação/coorientação e exclui o estudante antes do commit, sem confirmar a operação deixando-o existente sem projeto;
 - exclusão de publicações/autores com vínculos;
 - troca de coordenador: a operação explícita deve remover a participação antes de atualizar o coordenador;
 - troca de orientador: o serviço encerra a atual e reutiliza/insere a nova linha na mesma transação.
@@ -124,7 +124,7 @@ Os IDs 1–7 e 101–103 são fixados com `IDENTITY_INSERT` para preservar as UR
 
 ## Conferência (04)
 
-O `04-verificar-integridade.sql` é somente leitura e verifica subtipos, estudantes sem projeto/orientação, perfis publicados com quantidade diferente de cinco, publicações sem autores, destaques sem autoria, coordenador em participação, `EmExclusao` persistido, coorientação inválida, financiamento não positivo, totais por projeto, total global, possíveis duplicações e divergência entre view e soma direta. As consultas de problema devem retornar zero linhas; os totais são informativos. O script não calcula verba por pesquisador; esse total é derivado pelo relatório a partir da coordenação atual.
+O `04-verificar-integridade.sql` é somente leitura e verifica subtipos, estudantes sem projeto/orientação, perfis publicados com quantidade diferente de cinco, publicações sem autores, destaques sem autoria, coordenador em participação, `EmExclusao` persistido, coorientação inválida, financiamento não positivo, totais por projeto, total global, possíveis repetições de financiamento e divergência entre view e soma direta. As consultas 1 a 10 e 14 são de integridade e devem retornar zero linhas; as consultas 11 a 13 são informativas e a 13 lista repetições permitidas pela regra atual. O script não calcula verba por pesquisador; esse total é derivado pelo relatório a partir da coordenação atual.
 
 ## Testes SQL
 
@@ -158,3 +158,10 @@ O teste usa procedimentos temporários `#SetupBase` e `#TestarNegativo` e uma ta
 - **Estado:** nenhum banco foi criado, nenhum script foi executado e nenhum resultado SQL foi obtido. A validação permanece pendente no Windows.
 
 O pré-voo, a ordem exata, os logs e a recusa de bancos existentes estão no guia único `../docs/03-validacao-windows-b8.md` e no script `../scripts/Preparar-Bancos.ps1`. Não execute a preparação em bancos já existentes.
+
+## Registro da revisão final
+
+- **Data:** 05/12/2026.
+- **Ambiente:** Ubuntu 24.04.5 LTS, sem SQL Server/LocalDB, `sqlcmd` ou IIS Express.
+- **Feito:** revisão estática dos scripts SQL, recompilação C# isolada do projeto Web e dos testes contra referências 4.8.1, conferência dos XMLs, do `.sln`, das referências ASPX/designer e dos recursos locais.
+- **Não feito:** nenhum banco foi criado, nenhum script SQL foi executado e nenhum teste SQL ou C# foi executado. A execução e a validação Web Forms continuam pendentes no Windows.

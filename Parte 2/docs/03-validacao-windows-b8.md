@@ -2,7 +2,7 @@
 
 > **Guia único de validação da Parte 2.** Este documento prepara a execução real no Windows. Ele **não** declara a aplicação concluída e **não** substitui os resultados que ainda precisam ser obtidos.
 >
-> **Estado em 03/12/2026:** roteiro e script de preparação criados; a verba por pesquisador e os testes correspondentes foram implementados em código. Nenhum banco foi criado, nenhum script SQL foi executado, o Web Forms não foi compilado no Visual Studio e nenhum teste foi executado. A compilação C# isolada contra referências 4.8.1 é apenas verificação parcial.
+> **Estado em 05/12/2026 (revisão final):** roteiro e script de preparação conferidos; a verba por pesquisador e os testes correspondentes continuam implementados em código. A revisão corrigiu a configuração transacional da aplicação, o tratamento de identificadores inválidos em formulários, o link de correção dos destaques e inconsistências documentais. A compilação C# isolada contra referências 4.8.1 foi repetida com sucesso. Nenhum banco foi criado, nenhum script SQL foi executado, o Web Forms não foi compilado no Visual Studio/IIS Express e nenhum teste SQL ou C# foi executado neste ambiente Linux; esses resultados continuam pendentes no Windows.
 
 Todos os comandos partem da pasta `Parte 2`:
 
@@ -116,7 +116,7 @@ O script:
    - teste C# com seed: `00`, `01`, `02`, `03`;
 7. grava a saída em `.\logs\preparar-bancos-<data-hora>.log` e retorna código de saída diferente de zero na primeira falha.
 
-O `04-verificar-integridade.sql` é somente leitura e informativo: ele não altera dados e não transforma uma linha de problema em erro de `sqlcmd`. Depois da preparação, confira no log as consultas 1 a 10 e 13 a 14; elas devem retornar zero linhas. As consultas 11 e 12 são totais informativos.
+O `04-verificar-integridade.sql` é somente leitura e informativo: ele não altera dados e não transforma uma linha de problema em erro de `sqlcmd`. Depois da preparação, confira no log as consultas 1 a 10 e 14; elas devem retornar zero linhas. As consultas 11 a 13 são informativas; a 13 lista possíveis repetições de financiamento, que a regra atual permite.
 
 O script não instala ferramentas, não usa usuário/senha, não executa `DROP` e não apaga um banco parcialmente criado. Se houver falha, leia o log e o banco criado parcialmente deve ser preservado para análise; para uma nova tentativa, use nomes novos e ajuste as configurações manualmente.
 
@@ -176,9 +176,9 @@ msbuild .\PortalGpfa.sln /t:Build /p:Configuration=Debug /p:Platform="Any CPU" /
   Tee-Object -FilePath .\logs\msbuild-build-b8.log
 ```
 
-Confira `${LASTEXITCODE}` após cada comando; o resultado esperado é `0`. O build deve compilar `PortalGpfa.Web` e `GPFA.IntegrationTests` para `net48`. Não use `dotnet build` como substituto do build Web Forms. Se o alvo `Restore` não estiver disponível no seu MSBuild, use a restauração de pacotes do Visual Studio 2022 antes do build.
+Confira `${LASTEXITCODE}` após cada comando; o resultado esperado é `0`. O build deve compilar `PortalGpfa.Web` para `bin\` e `GPFA.IntegrationTests` para `bin\Debug\net48`. Não use `dotnet build` como substituto do build Web Forms. Se o alvo `Restore` não estiver disponível no seu MSBuild, use a restauração de pacotes do Visual Studio 2022 antes do build.
 
-O alvo declarado é **.NET Framework 4.8** com **C# 7.3**. A compilação C# já feita fora do Visual Studio usou referências 4.8.1 e é apenas parcial; ela não substitui este build da solução nem a execução das páginas.
+O alvo declarado é **.NET Framework 4.8** com **C# 7.3**. A compilação C# isolada feita fora do Visual Studio usou referências 4.8.1 e é apenas parcial; ela não substitui este build da solução nem a execução das páginas. A revisão final recompilou o projeto Web e o projeto de testes isoladamente, sem executar SQL ou Web Forms.
 
 ## E. Execução dos testes
 
@@ -302,6 +302,6 @@ O B8 somente pode ser considerado concluído quando:
 3. os três testes SQL retornarem sucesso;
 4. os testes C# retornarem zero falhas, incluindo os casos de verba por coordenador;
 5. a verificação manual da seção G estiver preenchida e aprovada, com evidências;
-6. a versão candidata estiver identificada como “candidata — validação Windows pendente” até a execução real.
+6. a versão publicada permanecer identificada como “revisão final — validação Windows pendente” até a execução real.
 
-Esta rodada pode gerar um **ZIP candidato**, mas não declara a aplicação validada nem produz uma versão final aprovada. Aguarde o resultado da validação no Windows.
+A versão publicada é uma **revisão final de código**, mas não declara a aplicação validada em execução nem produz uma comprovação de funcionamento integral. Aguarde o resultado da validação no Windows.

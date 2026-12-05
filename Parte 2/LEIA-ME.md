@@ -5,7 +5,7 @@ Trabalho final da disciplina **Programação Web**. Esta pasta contém a nova Pa
 ## Origem da base
 
 - A base é o conteúdo da Parte 1 entregue em 02/12/2026, correspondente ao ZIP `PortalGPFA-Parte1-2026-12-02.zip`. A solução copiada é `Parte 1/portal-gpfa`.
-- O schema, as views, o seed fictício e a conferência de integridade estão implementados em `database/` como scripts. Até esta etapa, nenhum banco foi criado ou executado.
+- O schema, as views, o seed fictício e a conferência de integridade estão implementados em `database/` como scripts. Nenhum script SQL foi executado neste ambiente.
 - A implementação anterior da Parte 2 foi descartada como base. Sua cópia local foi preservada fora do conteúdo versionado; ela não integra esta solução nem o pacote de entrega.
 
 ## Integrantes do grupo
@@ -157,17 +157,28 @@ Para o seed atual: Ana R$ 120.000,00; Bruno R$ 85.000,00; Carla com projeto conc
 
 ### Verificações desta etapa
 
-- Inspeção estática dos scripts SQL e das consultas em relação ao schema e às views reais, agora incluindo as operações de escrita do B5 e do B6.
+- Inspeção estática dos scripts SQL e das consultas em relação ao schema e às views reais, incluindo as operações de escrita do B5 e do B6.
 - Compilação C# de todos os arquivos C# do projeto contra as referências do .NET Framework **4.8.1**: **0 erros e 0 avisos**.
+- Compilação C# isolada do projeto `tests/GPFA.IntegrationTests` contra o projeto Web e as referências do MSTest: **0 erros e 0 avisos**.
 - **Ressalva de alvo:** o projeto declara `v4.8` e `LangVersion 7.3`; como só havia referências 4.8.1 disponíveis, a compilação não comprova sozinha a compatibilidade com o alvo exato .NET Framework 4.8.
 - `MultipleActiveResultSets=True` foi removido da cadeia de conexão. As leituras encerram cada `SqlDataReader` antes da próxima consulta e a escrita usa comandos sequenciais na mesma transação.
-- Nenhum banco foi criado, nenhum script SQL foi executado e nenhum teste SQL foi aprovado nesta etapa.
-- O build Web Forms, a execução no IIS Express, as consultas reais e os testes de navegador continuam dependentes de ambiente Windows com SQL Server/LocalDB.
+- Nenhum banco foi criado, nenhum script SQL foi executado e nenhum teste SQL foi aprovado.
+- O build Web Forms, a execução no IIS Express, as consultas reais e os testes de navegador continuam dependentes de ambiente Windows com SQL Server/LocalDB. Não foi possível executar a aplicação neste ambiente Linux.
 - Os testes `01-schema-tests.sql`, `02-fluxos-manutencao.sql` e `03-fluxos-projetos.sql` estão preparados. O terceiro cobre coordenação, participação, estudantes, financiamentos, exclusão de projeto e rollback.
 - O projeto `tests/GPFA.IntegrationTests` foi preparado para exercitar `ProjetoServico` e `RelatorioConsultas` contra `GPFA_Portal_Parte2_Test_B6`; os arquivos C# compilam, mas os testes **não foram executados**.
 - Os testes de relatório cobrem projeto sem financiamento, vários financiamentos, centavos, total geral/filtrado sem duplicação, destaques de membro publicado e ausência de membro em preparação.
 - Os testes de verba por pesquisador cobrem coordenação atual, pesquisador sem projetos, projeto sem financiamento, projetos concluídos, vários projetos/financiamentos, participante sem atribuição, transferência de coordenação e igualdade entre a soma por coordenador e o total filtrado.
-- B8: o guia único `docs/03-validacao-windows-b8.md` e o script `scripts/Preparar-Bancos.ps1` foram criados e conferidos estaticamente; nenhum banco, build ou teste real foi executado nesta etapa.
+- B8: o guia único `docs/03-validacao-windows-b8.md` e o script `scripts/Preparar-Bancos.ps1` foram criados e conferidos estaticamente; nenhum banco, build Web Forms ou teste real foi executado nesta etapa.
+
+### Revisão final de 05/12/2026
+
+- Corrigida a configuração transacional da camada `Dados`: `ContextoBanco` agora executa `SET XACT_ABORT ON` antes de abrir a transação e o rollback não mascara a exceção original quando o SQL Server já encerrou a transação.
+- Corrigido o tratamento de identificadores inválidos nos formulários de membro, publicação e projeto: um `id` presente e inválido deixa de ser interpretado como cadastro novo e exibe mensagem.
+- Corrigido o link do relatório de destaques inconsistente para abrir a tela de destaques do membro, que é a tela capaz de corrigir a quantidade.
+- Configurado `customErrors` para não expor detalhes técnicos em erros não tratados; o modo de depuração do `Web.config` foi desativado.
+- Revisadas as explicações de exclusão de estudante, filtros de rascunhos, filtros financeiros, transações e a conferência SQL; a documentação agora descreve o comportamento implementado.
+- Recompilados isoladamente o projeto Web e o projeto de testes em .NET Framework 4.8.1, com 0 erros e 0 avisos, sem executar SQL Server, IIS Express ou navegador.
+- Não há suíte E2E versionada na Parte 2; a verificação de navegador permanece manual no roteiro B8 e não foi executada nesta revisão.
 
 ## Como validar no Windows
 
@@ -188,7 +199,7 @@ O script recebe explicitamente servidor e nomes de banco, recusa bancos existent
 
 - Executar o roteiro `docs/03-validacao-windows-b8.md` no Windows e preencher os resultados reais.
 - Não declarar a aplicação validada em execução antes de os bancos, o build, os testes e a verificação manual serem executados.
-- A versão candidata pode ser preparada sem essa execução, mas deve permanecer identificada como “candidata — validação Windows pendente”.
+- A versão publicada é uma revisão final de código, mas deve permanecer identificada como “revisão final — validação Windows pendente” até a execução real.
 
 ## Escopo previsto
 

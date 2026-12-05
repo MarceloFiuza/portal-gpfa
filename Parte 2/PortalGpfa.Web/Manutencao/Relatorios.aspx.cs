@@ -251,7 +251,7 @@ namespace PortalGpfa.Web.Manutencao
                     litMembroInconsistenteTipo.Text = DescreverTipo(resultado.Membro);
                     litMensagemInconsistente.Text = resultado.Mensagem;
                     lnkCorrigirPerfil.NavigateUrl =
-                        "~/Manutencao/MembroForm.aspx?id=" + membroId;
+                        "~/Manutencao/Destaques.aspx?membroId=" + membroId;
                     return;
                 }
 

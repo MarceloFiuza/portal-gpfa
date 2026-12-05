@@ -1,6 +1,6 @@
 ﻿# Decisões de integridade e transações
 
-Documento de decisões. O schema B2A está implementado em `../database/01-schema.sql`, com views, seed e conferência em `02` a `04`; nenhum banco foi criado ou executado. O B4 implementou a leitura pública por ADO.NET; o B5 implementou a manutenção de membros, publicações, autoria e destaques; o B6 implementou projetos, coordenação, participação, estudantes e financiamentos; o B7 implementou os relatórios de financiamento por projeto, verba por pesquisador e destaques. A regra de verba por pesquisador é uma decisão do grupo para interpretar o enunciado, registrada na seção B7.
+Documento de decisões. O schema B2A está implementado em `../database/01-schema.sql`, com views, seed e conferência em `02` a `04`; nenhum script SQL foi executado neste ambiente. O B4 implementou a leitura pública por ADO.NET; o B5 implementou a manutenção de membros, publicações, autoria e destaques; o B6 implementou projetos, coordenação, participação, estudantes e financiamentos; o B7 implementou os relatórios de financiamento por projeto, verba por pesquisador e destaques. A regra de verba por pesquisador é uma decisão do grupo para interpretar o enunciado, registrada na seção B7.
 
 ## A. Cadastro de membro e publicações
 
@@ -20,7 +20,7 @@ O problema é de ordem, não de aprovação: o membro precisa existir para ser a
 
 - Não há dependência circular: `Membro` → `PublicacaoAutor` → `DestaquePublicacao` → publicar.
 - Não há sistema de aprovação, fila ou estados intermediários de publicação. Há apenas “em preparação” e “publicado”.
-- O membro em preparação não aparece nas consultas públicas: diretório, perfis, orientandos, projetos e relatórios filtram `Publicado = 1`; o cadastro interno mostra todos. O vínculo interno com um estudante em preparação permanece válido.
+- O membro em preparação não aparece nas consultas públicas: diretório, perfis, orientandos e projetos filtram `Publicado = 1`; o relatório de destaques também exige perfil publicado. Os relatórios financeiros são internos e incluem todos os pesquisadores, identificando os que estão em preparação. O cadastro interno mostra todos. O vínculo interno com um estudante em preparação permanece válido.
 - A preparação não serve para esconder relações acadêmicas inválidas: um estudante em preparação também precisa de projeto e orientação válidos.
 - Coordenador, participante, orientador e coorientador interno só podem ser pesquisadores publicados. Despublicar definitivamente um pesquisador referenciado é bloqueado. A despublicação usada na troca de destaques é temporária, dentro da transação, e termina com a republicação.
 - O seed cria os membros em preparação, cadastra as 35 publicações/autores, grava os 35 destaques e publica os 7 membros.
@@ -58,19 +58,15 @@ O trigger de proteção vê pelo menos um projeto após a exclusão e permite a 
 - Se for o último projeto, a remoção direta é bloqueada com mensagem. O usuário deve substituir o projeto ou excluir o estudante por completo.
 - Não se usa um campo “oculto” para simular estudante sem projeto.
 
-### Exclusão completa
+### Exclusão de estudante sem autoria ou destaques
 
-A operação explícita `ExcluirEstudante` é transacional:
+A operação explícita `MembroServico.Excluir` é transacional e só é permitida quando o estudante não tem autoria nem destaques:
 
-1. se o perfil estiver publicado, definir `Publicado = 0`;
-2. remover os destaques do membro;
-3. remover os vínculos de autoria do estudante:
-   - se a publicação tiver outro autor, remover apenas o vínculo do estudante;
-   - se o estudante for o único autor, bloquear com mensagem para reassinar ou excluir a publicação;
-4. marcar `Estudante.EmExclusao = 1` somente para o estudante exato;
-5. excluir as relações `EstudanteProjeto`, `Orientacao` e `Coorientacao` do estudante (ou deixar o cascade do subtipo removê-las);
-6. excluir o registro de `Membro` (e o subtipo `Estudante`);
-7. confirmar a transação. Em caso de erro, o rollback desfaz a marcação.
+1. validar que não há autoria nem destaque para o estudante; se houver destaque, o usuário deve limpá-lo na tela de destaques; se houver autoria, deve removê-la ou reatribuí-la na publicação (a remoção de autoria que ainda é destaque é bloqueada);
+2. marcar `Estudante.EmExclusao = 1` somente para o estudante exato;
+3. excluir as relações `EstudanteProjeto`, `Orientacao` e `Coorientacao` do estudante;
+4. excluir o registro de `Membro` (e o subtipo `Estudante`);
+5. confirmar a transação. Em caso de erro, o rollback desfaz a marcação.
 
 O trigger de “último projeto” verifica se o estudante ainda existe e se `EmExclusao = 0`. Na remoção isolada, o trigger bloqueia. Na exclusão completa, a marcação permite a remoção do último vínculo; o serviço deve excluir o estudante antes do commit, e essa garantia é transacional, não do trigger. A marcação é restrita à linha do estudante e não é usada para esconder registros nem para liberar outros vínculos.
 
@@ -151,7 +147,7 @@ A operação `SubstituirDestaques` recebe exatamente cinco publicações distint
 6. definir `Publicado = 1` (o trigger valida exatamente cinco);
 7. confirmar ou desfazer a transação.
 
-O público lê o estado antigo até o commit e o novo estado depois dele; nunca vê 0–4 destaques em um perfil publicado. Não há campo de ordem: os cinco são um conjunto.
+A troca é atômica: uma leitura pública concorrente vê o conjunto anterior ou o novo, nunca 0–4 destaques em um perfil publicado. Não há campo de ordem: os cinco são um conjunto.
 
 ### Alterar autoria
 
@@ -172,7 +168,7 @@ No B4, cada consulta de leitura abre e descarta sua própria `SqlConnection`; n�
 - os repositórios recebem o contexto e usam a mesma conexão/transação;
 - nenhum repositório abre, confirma ou desfaz transação por conta própria;
 - não há `TransactionScope`, transações aninhadas ou conexões independentes para partes da mesma operação;
-- a conexão de escrita usa `XACT_ABORT ON`; o script de testes usa `XACT_ABORT OFF` apenas para capturar falhas esperadas com savepoints.
+- a conexão de escrita executa `SET XACT_ABORT ON` antes de abrir a transação; o script de testes usa `XACT_ABORT OFF` apenas para capturar falhas esperadas com savepoints.
 
 Fluxo típico de escrita:
 
@@ -184,12 +180,12 @@ Página → Serviço (um caso de uso)
           → Commit ou Rollback
 ```
 
-A leitura pública do B4 usa `ConsultasPortal`, sem transação de escrita. O B5 adiciona `MembroServico` (membros, vínculos, destaques e exclusões) e `PublicacaoServico` (publicação e autoria), ambos usando `ContextoBanco` e `ExecucaoTransacao`. Para as etapas seguintes, os serviços de escrita previstos são:
+A leitura pública do B4 usa `ConsultasPortal`, sem transação de escrita. O B5 adiciona `MembroServico` (membros, vínculos, destaques e exclusões) e `PublicacaoServico` (publicação e autoria), ambos usando `ContextoBanco` e `ExecucaoTransacao`. Para as etapas seguintes, os serviços de escrita são:
 
-- `ServicoMembro`: já cobre criar, editar dados, publicar/despublicar, substituir destaques, definir orientação, adicionar/remover coorientador e excluir.
-- `ServicoProjeto`: já cobre criar, editar, trocar coordenador, adicionar/remover participante, adicionar/remover estudante e adicionar/editar/remover financiamento; excluir é bloqueado enquanto houver vínculos.
-- `ServicoPublicacao`: já cobre criar, alterar autores e excluir.
-- `ServicoRelatorio`: consultas de leitura; sem transação de escrita.
+- `MembroServico`: cobre criar, editar dados, publicar/despublicar, substituir destaques, definir orientação, adicionar/remover coorientador e excluir.
+- `ProjetoServico`: cobre criar, editar, trocar coordenador, adicionar/remover participante, adicionar/remover estudante e adicionar/editar/remover financiamento; excluir é bloqueado enquanto houver vínculos.
+- `PublicacaoServico`: cobre criar, alterar autores e excluir.
+- `RelatorioConsultas` e `ManutencaoConsultas`: consultas de leitura; sem transação de escrita.
 
 As páginas chamam um método de serviço por operação. O code-behind não abre conexão, não executa SQL e não decide regra acadêmica. Erros de `SqlException` são traduzidos na camada de dados/aplicação; a página mostra mensagem amigável e o rollback é garantido.
 
@@ -200,7 +196,7 @@ As páginas chamam um método de serviço por operação. O code-behind não abr
 - **Excluir pesquisador/técnico:** bloqueado se houver qualquer vínculo (projeto, participação, orientação, coorientação, autoria ou destaque). Não há cascata de projetos, publicações ou históricos.
 - **Limpar destaques:** a tela de destaques pode remover as escolhas; se o membro estava publicado, ele volta à preparação. Pesquisador publicado com vínculos públicos não pode ser ocultado por essa operação, pois projetos/orientações não devem desaparecer silenciosamente.
 - **Excluir estudante:** bloqueado se houver autoria ou destaques. Os destaques podem ser limpos antes; a autoria deve ser reatribuída/removida em publicação. Sem esses vínculos, a operação marca `EmExclusao` apenas no estudante, remove suas próprias relações de projeto/orientação/coorientação e exclui o membro na mesma transação; rollback desfaz a marcação.
-- **Substituir destaques:** se o membro estiver publicado, a operação o coloca em preparação dentro da transação, troca os cinco destaques e o republica antes do commit. O público lê o estado antigo até o commit.
+- **Substituir destaques:** se o membro estiver publicado, a operação o coloca em preparação dentro da transação, troca os cinco destaques e o republica antes do commit. A troca é atômica para leitores concorrentes.
 - **Remover autoria destacada:** bloqueado no serviço, com a FK composta como garantia final.
 - **Excluir publicação destacada:** bloqueado no serviço e pela FK; os destaques não são apagados silenciosamente.
 
@@ -219,7 +215,7 @@ As páginas chamam um método de serviço por operação. O code-behind não abr
 - **Financiamento por projeto:** usa a leitura de manutenção já existente, que traz projeto, situação, coordenador, quantidade de financiamentos e total por projeto. O total geral é `SUM(Financiamento.Valor)` sobre todos os projetos; o total filtrado é `SUM` restrito à situação. Nenhum dos dois se junta a participantes/estudantes, evitando multiplicação.
 - **Projetos sem financiamento:** aparecem na listagem com `TotalFinanciado` nulo e texto “Sem financiamento informado”.
 - **Destaques:** a lista de seleção usa consulta leve de membros publicados, sem carregar os perfis completos. A consulta de destaques exige `Publicado = 1`; identificador de membro em preparação não retorna dados.
-- **Inconsistência:** se um membro publicado tiver quantidade diferente de cinco destaques, o relatório exibe uma mensagem explícita e link para a manutenção. Nenhum destaque é inventado ou ocultado silenciosamente.
+- **Inconsistência:** se um membro publicado tiver quantidade diferente de cinco destaques, o relatório exibe uma mensagem explícita e link para a tela de destaques do membro. Nenhum destaque é inventado ou ocultado silenciosamente.
 - **Verba por pesquisador:** implementada conforme a decisão do grupo registrada abaixo.
 
 ### Decisão do grupo — verba por pesquisador
